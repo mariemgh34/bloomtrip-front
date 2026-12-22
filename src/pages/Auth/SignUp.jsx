@@ -34,7 +34,7 @@ const SignUp = () => {
 
     // Sign up API call
     try {
-      const response = await axiosInstance.post("/create-account", {
+      const response = await axiosinstance.post("/create-account", {
         fullName,
         email,
         password,

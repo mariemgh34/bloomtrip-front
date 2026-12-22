@@ -138,7 +138,7 @@ const AddEditTravelStory = ({
         const formData = new FormData();
         formData.append("image", image);
 
-        const uploadResponse = await axiosnstance.post(
+        const uploadResponse = await axiosinstance.post(
           "/image-upload",
           formData,
           {
