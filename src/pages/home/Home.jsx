@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import TravelStoryCard from "../../components/Cards/TravelStoryCard";
-import axiosInstance from "../../utils/axiosInstance";
+import axiosinstance from "../../utils/axiosinstance";
 import { MdAdd } from "react-icons/md";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import Modal from "react-modal";
@@ -64,7 +64,7 @@ const Home = () => {
   // Get user information
   const getUserInfo = async () => {
     try {
-      const response = await axiosInstance.get("/get-user");
+      const response = await axiosinstance.get("/get-user");
 
       if (response.data && response.data.user) {
         setUserInfo(response.data.user);
@@ -82,7 +82,7 @@ const Home = () => {
   // Get all travel stories
   const getAllTravelStories = async () => {
     try {
-      const response = await axiosInstance.get(
+      const response = await axiosinstance.get(
         "/get-all-travel-stories"
       );
 
@@ -107,7 +107,7 @@ const Home = () => {
     const newFavouriteStatus = !storyData.isFavourite;
 
     try {
-      const response = await axiosInstance.put(
+      const response = await axiosinstance.put(
         `/update-is-favourite/${storyId}`,
         {
           isFavourite: newFavouriteStatus,
@@ -151,7 +151,7 @@ const Home = () => {
     if (!confirmDelete) return;
 
     try {
-      const response = await axiosInstance.delete(
+      const response = await axiosinstance.delete(
         `/delete-travel-story/${selectedStory._id}`
       );
 

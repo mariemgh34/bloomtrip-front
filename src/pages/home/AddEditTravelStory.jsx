@@ -1,6 +1,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
-import axiosInstance from "../../utils/axiosinstance";
+import axiosinstance from "../../utils/axiosinstance";
 
 const AddEditTravelStory = ({
   storyInfo,
@@ -138,7 +138,7 @@ const AddEditTravelStory = ({
         const formData = new FormData();
         formData.append("image", image);
 
-        const uploadResponse = await axiosInstance.post(
+        const uploadResponse = await axiosnstance.post(
           "/image-upload",
           formData,
           {
@@ -177,13 +177,13 @@ const AddEditTravelStory = ({
 
       // Edit existing story
       if (type === "edit") {
-        response = await axiosInstance.post(
+        response = await axiosinstance.post(
           `/edit-travel-story/${storyInfo._id}`,
           storyData
         );
       } else {
         // Add new story
-        response = await axiosInstance.post(
+        response = await axiosinstance.post(
           "/add-travel-story",
           storyData
         );
