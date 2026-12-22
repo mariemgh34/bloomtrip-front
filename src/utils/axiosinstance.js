@@ -10,7 +10,7 @@ const axiosinstance = axios.create({
   },
 });
 
-axiosInstance.interceptors.request.use(
+axiosinstance.interceptors.request.use(
   (config) => {
     const accessToken = localStorage.getItem("token");
 
