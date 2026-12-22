@@ -19,6 +19,9 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
   const [selectedStory, setSelectedStory] = useState(null);
 
+  // Selected image in the story details popup
+  const [detailImageIndex, setDetailImageIndex] = useState(0);
+
   // Search by title
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -137,6 +140,7 @@ const Home = () => {
 
   // Open detailed travel story
   const handleViewStory = (storyData) => {
+    setDetailImageIndex(0);
     setSelectedStory(storyData);
   };
 
@@ -189,13 +193,11 @@ const Home = () => {
 
   // Filter stories by title AND date
   const filteredStories = sortedStories.filter((item) => {
-    // Search by title
     const query = searchQuery.toLowerCase().trim();
 
     const matchesTitle =
       !query || item.title?.toLowerCase().includes(query);
 
-    // Filter by visited date
     let matchesDate = true;
 
     if (selectedDate) {
@@ -233,9 +235,18 @@ const Home = () => {
     getAllTravelStories();
   }, []);
 
+  // Support both new imageUrls arrays and older imageUrl strings
+  const selectedStoryImages = selectedStory
+    ? selectedStory.imageUrls?.length
+      ? selectedStory.imageUrls
+      : selectedStory.imageUrl
+      ? [selectedStory.imageUrl]
+      : []
+    : [];
+
   return (
     <>
-      {/* Navbar with working search */}
+      {/* Navbar */}
       <Navbar
         userInfo={userInfo}
         searchQuery={searchQuery}
@@ -313,7 +324,7 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Loading */}
+          {/* Loading and stories */}
           {loading ? (
             <div className="py-16 text-center">
               <p className="text-lg text-[#A77C9B]">
@@ -321,7 +332,6 @@ const Home = () => {
               </p>
             </div>
           ) : allStories.length === 0 ? (
-            /* Empty state */
             <div className="rounded-2xl border border-[#E8DCE7] bg-white py-16 text-center">
               <p className="mb-3 text-4xl">🌍</p>
 
@@ -341,7 +351,6 @@ const Home = () => {
               </button>
             </div>
           ) : filteredStories.length === 0 ? (
-            /* No matching stories */
             <div className="rounded-2xl border border-[#E8DCE7] bg-white py-16 text-center">
               <p className="mb-3 text-4xl">🔎</p>
 
@@ -361,19 +370,18 @@ const Home = () => {
               </button>
             </div>
           ) : (
-            /* Stories grid */
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
               {filteredStories.map((item) => (
                 <TravelStoryCard
                   key={item._id}
+                  imageUrls={item.imageUrls}
                   imageUrl={item.imageUrl}
                   title={item.title}
                   story={item.story}
                   date={item.visitedDate}
                   visitedLocation={item.visitedLocation}
                   isFavourite={item.isFavourite}
-                  onEdit={() => handleEdit(item)}
                   onClick={() => handleViewStory(item)}
                   onFavouriteClick={() =>
                     updateIsFavourite(item)
@@ -487,18 +495,71 @@ const Home = () => {
         {selectedStory && (
           <div className="overflow-hidden rounded-3xl bg-[#FFF9F5] shadow-2xl">
 
-            {/* Image */}
+            {/* Multiple images gallery */}
             <div className="relative">
-              <img
-                src={selectedStory.imageUrl}
-                alt={selectedStory.title}
-                className="h-64 w-full object-cover sm:h-80"
-              />
+              {selectedStoryImages.length > 0 ? (
+                <img
+                  src={selectedStoryImages[detailImageIndex]}
+                  alt={`${selectedStory.title} - Photo ${detailImageIndex + 1}`}
+                  className="h-64 w-full object-cover sm:h-80"
+                  onError={(e) => {
+                    console.error("Popup image failed to load:", e.target.src);
+                  }}
+                />
+              ) : (
+                <div className="flex h-64 w-full items-center justify-center bg-[#F0E5EF] text-[#806080] sm:h-80">
+                  No images available 🌸
+                </div>
+              )}
 
+              {/* Previous image */}
+              {selectedStoryImages.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDetailImageIndex((prev) =>
+                      prev === 0
+                        ? selectedStoryImages.length - 1
+                        : prev - 1
+                    )
+                  }
+                  className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-xl text-[#806080] shadow-md transition hover:scale-110"
+                  aria-label="Previous image"
+                >
+                  ←
+                </button>
+              )}
+
+              {/* Next image */}
+              {selectedStoryImages.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDetailImageIndex(
+                      (prev) =>
+                        (prev + 1) % selectedStoryImages.length
+                    )
+                  }
+                  className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-xl text-[#806080] shadow-md transition hover:scale-110"
+                  aria-label="Next image"
+                >
+                  →
+                </button>
+              )}
+
+              {/* Image counter */}
+              {selectedStoryImages.length > 1 && (
+                <div className="absolute bottom-4 right-4 rounded-full bg-black/50 px-3 py-1 text-sm text-white">
+                  {detailImageIndex + 1} / {selectedStoryImages.length}
+                </div>
+              )}
+
+              {/* Close button */}
               <button
                 type="button"
                 onClick={() => setSelectedStory(null)}
                 className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-2xl text-[#806080] shadow-md transition hover:scale-110"
+                aria-label="Close story"
               >
                 &times;
               </button>

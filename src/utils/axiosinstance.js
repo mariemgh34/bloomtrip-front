@@ -4,7 +4,7 @@ import { BASE_URL } from "./constants";
 
 const axiosinstance = axios.create({
   baseURL: BASE_URL,
-  timeout: 10000,
+  timeout: 60000, // Allow up to 60 seconds for image uploads
   headers: {
     "Content-Type": "application/json",
   },
@@ -18,16 +18,16 @@ axiosinstance.interceptors.request.use(
       config.headers.Authorization = `Bearer ${accessToken}`;
     }
 
-    // 🌸 Allow image uploads using FormData
+    // Allow image uploads using FormData
     if (config.data instanceof FormData) {
-      config.headers.delete("Content-Type");
+      config.headers.delete?.("Content-Type");
+      delete config.headers["Content-Type"];
+      delete config.headers["content-type"];
     }
 
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 export default axiosinstance;
