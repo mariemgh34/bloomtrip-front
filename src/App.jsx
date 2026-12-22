@@ -3,12 +3,14 @@ import Login from './pages/Auth/Login';
 import SignUp from './pages/Auth/SignUp'
 import Home from './pages/home/Home';
 import Navbar from './components/Navbar';
+import Welcome from "./pages/Welcome";
 const App = () => {
   return (
     <div>
   <Router>
     <Routes>
-      <Route path='/' element={<Navigate to='/Root' />} />
+      <Route path="/" element={<Welcome />} />
+      
       <Route path='/' element={<Navigate to='/login' />} />
       <Route path='/dashboard' element={<Home />} />
       <Route path='/login' element={<Login />} />

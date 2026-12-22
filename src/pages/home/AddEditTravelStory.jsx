@@ -310,11 +310,7 @@ const AddEditTravelStory = ({
               {imagePreview ? (
                 <img
                   src={
-                    imagePreview.startsWith("blob:")
-                      ? imagePreview
-                      : imagePreview.startsWith("http")
-                      ? imagePreview
-                      : `http://localhost:8000${imagePreview}`
+                    imagePreview
                   }
                   alt="Travel preview"
                   className="max-h-64 w-full rounded-xl object-cover"
