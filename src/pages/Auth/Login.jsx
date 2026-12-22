@@ -27,7 +27,7 @@ const Login = () => {
     setError("");
     //Login API call
     try{
-      const response = await axiosInstance.post("/login", {
+      const response = await axiosinstance.post("/login", {
         email:email,
         password: password,
       });
