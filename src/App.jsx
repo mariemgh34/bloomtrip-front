@@ -1,6 +1,6 @@
 import {BrowserRouter as Router, Routes, Route, Navigate} from 'react-router-dom'
-import Login from './pages/auth/login';
-import SignUp from './pages/auth/SignUp'
+import Login from './pages/Auth/Login';
+import SignUp from './pages/Auth/SignUp'
 import Home from './pages/home/Home';
 import Navbar from './components/Navbar';
 const App = () => {
