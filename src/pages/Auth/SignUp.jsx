@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { FaCircleExclamation } from "react-icons/fa6";
 import { validateEmail } from "../../utils/helper";
 import PasswordInput from "../../components/Input/PasswordInput";
-import axiosInstance from "../../utils/axiosinstance";
+import axiosinstance from "../../utils/axiosinstance";
 
 const SignUp = () => {
   const navigate = useNavigate();
